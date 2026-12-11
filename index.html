@@ -1,0 +1,2333 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Maritchel D. Cabilan | Curriculum Vitae</title>
+    <meta
+      name="description"
+      content="Curriculum vitae of Maritchel D. Cabilan, BS Information Technology student and front-end developer."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,400&family=Jost:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ==========================================================
+   Maritchel D. Cabilan | Curriculum Vitae
+   Styles, theme: crimson and black
+   Contents: tokens, base, butterflies, hero, sections, games,
+   page transition, cat animation, contact form, responsive rules
+   ========================================================== */
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+        scroll-behavior: smooth;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: inherit;
+      }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(
+            1200px 700px at 85% -5%,
+            var(--oxblood),
+            transparent 60%
+          ),
+          radial-gradient(
+            900px 600px at -10% 40%,
+            var(--wine),
+            transparent 60%
+          ),
+          var(--black);
+        color: var(--text);
+        font: 300 1.05rem/1.7 var(--sans);
+        overflow-x: hidden;
+      }
+      a {
+        color: inherit;
+      }
+      :root {
+        color-scheme: dark;
+        --black: #050203;
+        --ink: #0d0507;
+        --wine: #2a0710;
+        --oxblood: #4a0a15;
+        --crimson: #8c0f26;
+        --scarlet: #d11a2f;
+        --red: #ff3b4e;
+        --rose: #ff8a96;
+        --blush: #ffd3d8;
+        --text: #f6e4e6;
+        --muted: #c7a1a7;
+        --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+        --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        --dagger: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M2 2L15 9L9 15Z' fill='%23d11a2f' stroke='%23050203' stroke-width='1' stroke-linejoin='round'/%3E%3Cpath d='M2 2L12 12' stroke='%238c0f26' stroke-width='1.2'/%3E%3Cpath d='M8.5 17.5L17.5 8.5' stroke='%23050203' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M13 13L24.5 24.5' stroke='%23050203' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='26.5' cy='26.5' r='2.6' fill='%23a30f22' stroke='%23050203'/%3E%3C/svg%3E")
+          2 2;
+        --dagger2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M2 2L15 9L9 15Z' fill='%23ff5a6a' stroke='%23050203' stroke-width='1' stroke-linejoin='round'/%3E%3Cpath d='M2 2L12 12' stroke='%23d11a2f' stroke-width='1.2'/%3E%3Cpath d='M8.5 17.5L17.5 8.5' stroke='%23d11a2f' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M13 13L24.5 24.5' stroke='%23050203' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='26.5' cy='26.5' r='2.6' fill='%23ff3b4e' stroke='%23050203'/%3E%3C/svg%3E")
+          2 2;
+      }
+      html,
+      body {
+        cursor: var(--dagger), auto;
+      }
+      a,
+      button,
+      label,
+      .btn,
+      .choices button,
+      .portrait .ph {
+        cursor: var(--dagger2), pointer;
+      }
+      :focus-visible {
+        outline: 2px solid var(--rose);
+        outline-offset: 3px;
+      }
+      #sky {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.6;
+        overflow: hidden;
+      }
+      .bf {
+        position: absolute;
+        left: 0;
+        top: 0;
+        will-change: transform;
+        filter: drop-shadow(0 0 8px rgba(255, 59, 78, 0.35));
+      }
+      .bf .wing {
+        transform-origin: 50px 50px;
+        animation: flap var(--f, 0.7s) ease-in-out infinite alternate;
+      }
+      .pframe {
+        position: relative;
+        max-width: 300px;
+        margin: 1.8rem 1.8rem 2.4rem;
+      }
+      .portrait {
+        position: relative;
+        margin: 0;
+        aspect-ratio: 1/1;
+        max-width: 300px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 2px solid var(--crimson);
+        background: radial-gradient(
+          circle at 50% 30%,
+          var(--oxblood),
+          var(--black) 80%
+        );
+        box-shadow:
+          0 0 0 8px var(--ink),
+          0 0 0 9px var(--scarlet),
+          0 24px 60px rgba(209, 26, 47, 0.35);
+      }
+      .portrait img {
+        display: none;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 40%;
+      }
+      .portrait.has img {
+        display: block;
+      }
+      .portrait .ph {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        text-align: center;
+        padding: 2rem;
+        color: var(--rose);
+        cursor: pointer;
+        font: italic 400 1.2rem var(--serif);
+      }
+      .portrait .ph b {
+        font: 300 3.5rem/1 var(--serif);
+        color: var(--red);
+      }
+      .portrait.has .ph {
+        display: none;
+      }
+      .portrait .chg {
+        position: absolute;
+        bottom: 0.8rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: none;
+        padding: 0.3rem 0.9rem;
+        border-radius: 999px;
+        background: rgba(5, 2, 3, 0.75);
+        border: 1px solid var(--scarlet);
+        font-size: 0.8rem;
+        cursor: pointer;
+      }
+      .portrait.has .chg {
+        display: block;
+      }
+      @keyframes flap {
+        from {
+          transform: scaleX(1);
+        }
+        to {
+          transform: scaleX(0.2);
+        }
+      }
+      main {
+        position: relative;
+        z-index: 1;
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 clamp(1.2rem, 5vw, 3rem);
+      }
+      h1 {
+        font: 500 clamp(2.8rem, 8vw, 6rem)/1.05 var(--serif);
+        margin: 1.2rem 0 0;
+        letter-spacing: -0.02em;
+        color: var(--blush);
+        animation: nameIn 1.4s ease-out both;
+      }
+      @keyframes nameIn {
+        from {
+          opacity: 0;
+          letter-spacing: 0.08em;
+          filter: blur(8px);
+        }
+        to {
+          opacity: 1;
+          letter-spacing: -0.02em;
+          filter: none;
+        }
+      }
+      .btns {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .btn {
+        padding: 0.8rem 1.7rem;
+        border-radius: 999px;
+        border: 1px solid var(--scarlet);
+        text-decoration: none;
+        font-weight: 400;
+        transition:
+          background 0.25s,
+          color 0.25s;
+        background: none;
+        color: var(--text);
+        font-family: inherit;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+      .btn.fill {
+        background: linear-gradient(120deg, var(--scarlet), var(--crimson));
+        border-color: transparent;
+      }
+      .btn:hover {
+        background: var(--scarlet);
+        color: #fff;
+      }
+      section {
+        padding: 4.5rem 0;
+        border-top: 1px solid rgba(209, 26, 47, 0.25);
+      }
+      h2 {
+        font: 500 clamp(2.2rem, 5vw, 3.4rem)/1.05 var(--serif);
+        margin: 0 0 2rem;
+        color: var(--blush);
+      }
+      .timeline {
+        border-left: 2px solid var(--crimson);
+        padding-left: 1.8rem;
+        margin-left: 0.4rem;
+      }
+      .timeline article {
+        position: relative;
+        margin-bottom: 2rem;
+      }
+      .timeline article::before {
+        content: "";
+        position: absolute;
+        left: calc(-1.8rem - 7px);
+        top: 0.6rem;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--red);
+        box-shadow: 0 0 0 4px var(--wine);
+      }
+      .timeline h3 {
+        font: 500 1.6rem var(--serif);
+        margin: 0;
+        color: var(--blush);
+      }
+      .timeline small {
+        color: var(--rose);
+      }
+      .timeline p {
+        margin: 0.3rem 0 0;
+        color: var(--muted);
+      }
+      .skills {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.2rem;
+      }
+      .skill {
+        padding: 1.3rem 1.4rem;
+        border-radius: 4px 28px 4px 28px;
+        background: linear-gradient(160deg, var(--wine), var(--ink));
+        border: 1px solid rgba(209, 26, 47, 0.35);
+      }
+      .skill h3 {
+        margin: 0 0 0.6rem;
+        font: 500 1.35rem var(--serif);
+        color: var(--rose);
+      }
+      .bar {
+        height: 5px;
+        border-radius: 5px;
+        background: var(--ink);
+        margin: 0.55rem 0 0.9rem;
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          var(--crimson),
+          var(--red),
+          var(--rose)
+        );
+      }
+      .skill span {
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+      .proj {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(1.5rem, 4vw, 3rem);
+        align-items: start;
+      }
+      .game {
+        padding: 2rem;
+        border-radius: 32px 4px 32px 4px;
+        background: radial-gradient(
+          circle at 20% 0,
+          var(--oxblood),
+          var(--black) 75%
+        );
+        border: 1px solid var(--crimson);
+        box-shadow: 0 20px 60px rgba(140, 15, 38, 0.3);
+      }
+      .score {
+        display: flex;
+        justify-content: space-around;
+        text-align: center;
+        margin-bottom: 1.2rem;
+      }
+      .score div {
+        font: 500 0.95rem var(--sans);
+        color: var(--muted);
+      }
+      .score strong {
+        display: block;
+        font: 500 2.6rem var(--serif);
+        color: var(--red);
+      }
+      .arena {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        min-height: 5.5rem;
+        font-size: 3.4rem;
+        margin-bottom: 0.5rem;
+      }
+      .arena em {
+        font: italic 400 1.1rem var(--serif);
+        color: var(--rose);
+      }
+      #msg {
+        text-align: center;
+        font: italic 500 1.5rem var(--serif);
+        min-height: 2.2rem;
+        margin: 0.3rem 0 1.2rem;
+        color: var(--blush);
+      }
+      .choices {
+        display: flex;
+        gap: 0.8rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .choices button {
+        width: 5.4rem;
+        height: 5.4rem;
+        border-radius: 50%;
+        border: 1px solid var(--scarlet);
+        background: var(--ink);
+        font-size: 2.1rem;
+        cursor: pointer;
+        transition:
+          transform 0.2s,
+          background 0.2s;
+        color: var(--text);
+      }
+      .choices button:hover {
+        transform: translateY(-4px) rotate(-6deg);
+        background: var(--crimson);
+      }
+      .choices button:active {
+        transform: scale(0.92);
+      }
+      .game .reset {
+        display: block;
+        margin: 1rem auto 1.6rem;
+      }
+      .win {
+        color: var(--rose) !important;
+      }
+      .lose {
+        color: var(--scarlet) !important;
+      }
+      .contact {
+        text-align: center;
+      }
+      .contact a.mail {
+        font: italic 400 clamp(1.5rem, 4vw, 2.6rem) var(--serif);
+        color: var(--red);
+        text-decoration: none;
+        border-bottom: 1px solid var(--crimson);
+      }
+      footer {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        padding: 2.5rem 1rem 3rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      @media (max-width: 760px) {
+        .proj {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        h1 {
+          animation: none;
+        }
+        .bf .wing {
+          animation: none;
+        }
+      }
+      /* Split hero layout */
+      .hero {
+        position: relative;
+        display: grid;
+        flex-direction: column;
+        align-items: center;
+        text-align: left;
+        padding: 3rem 0;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 3rem;
+        min-height: 90vh;
+      }
+      .hero .pframe {
+        width: min(100%, 330px);
+        margin: 0 auto;
+      }
+      .hero h1 {
+        margin: 0.3rem 0 0;
+        font: 300 clamp(3.4rem, 8.6vw, 7rem)/0.95 var(--serif);
+        letter-spacing: -0.02em;
+        color: var(--blush);
+      }
+      .hero h1 span {
+        display: block;
+        font-style: italic;
+        font-weight: 500;
+        margin-left: clamp(0rem, 5vw, 4rem);
+        background: linear-gradient(
+          100deg,
+          var(--rose),
+          var(--red) 50%,
+          var(--crimson)
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        padding-right: 0.1em;
+      }
+      .hero p.role {
+        font: italic 400 1.25rem var(--serif);
+        margin: 0;
+        background: none;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: var(--rose);
+        -webkit-text-fill-color: currentColor;
+      }
+      .hero .tag {
+        font: italic 500 clamp(1.4rem, 2.6vw, 1.9rem)/1.3 var(--serif);
+        color: var(--red);
+        margin: 1.4rem 0 0;
+      }
+      .hero .lede {
+        max-width: 32rem;
+        margin: 1rem 0 2rem;
+        color: var(--muted);
+      }
+      .hero .btns {
+        justify-content: flex-start;
+        gap: 2rem;
+      }
+      .lnk {
+        font: italic 500 1.4rem var(--serif);
+        color: var(--blush);
+        text-decoration: none;
+        border-bottom: 1px solid var(--scarlet);
+        padding-bottom: 0.15rem;
+        transition: color 0.2s;
+      }
+      .lnk:hover {
+        color: var(--red);
+      }
+      @media (max-width: 760px) {
+        .hero {
+          grid-template-columns: 1fr;
+          min-height: 0;
+          gap: 1.5rem;
+        }
+        .hero .pframe {
+          order: -1;
+          width: min(70%, 260px);
+        }
+      }
+      /* Page transitions */
+      main > header:not(.active),
+      main > section:not(.active) {
+        display: none;
+      }
+      main > section.active {
+        min-height: 72vh;
+        border-top: none;
+      }
+      .page-in {
+        animation: pgin 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+      @keyframes pgin {
+        from {
+          opacity: 0;
+          transform: translateY(28px);
+          filter: blur(6px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+          filter: none;
+        }
+      }
+      #veil {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(180deg, var(--oxblood), var(--black) 45%);
+        filter: drop-shadow(0 -4px 16px rgba(209, 26, 47, 0.55));
+        pointer-events: none;
+        transform: translateY(0);
+      }
+      #veil::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 100%;
+        height: 14vh;
+        background: var(--oxblood);
+        clip-path: ellipse(70% 100% at 50% 100%);
+      }
+      #veil .vc {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+      }
+      #veil .vb .wing {
+        transform-origin: 50px 50px;
+        animation: flap 0.5s ease-in-out infinite alternate;
+      }
+      #vtext {
+        margin: 0;
+        font: italic 500 1.6rem var(--serif);
+        color: var(--blush);
+      }
+      .bar2 {
+        width: 160px;
+        height: 2px;
+        background: rgba(255, 138, 150, 0.2);
+        overflow: hidden;
+        border-radius: 2px;
+      }
+      .bar2 i {
+        display: block;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          var(--crimson),
+          var(--red),
+          var(--rose)
+        );
+        transform: scaleX(0);
+        transform-origin: left;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #veil {
+          display: none;
+        }
+        .page-in {
+          animation: none;
+        }
+      }
+      /* Cat chasing a butterfly */
+      #catscene {
+        position: fixed;
+        z-index: 60;
+        width: 140px;
+        height: 110px;
+        pointer-events: none;
+        opacity: 0;
+        transform: translateY(8px) scale(0.6);
+        transform-origin: 50% 100%;
+        transition:
+          opacity 0.25s,
+          transform 0.25s;
+      }
+      #catscene.on {
+        opacity: 1;
+        transform: scale(0.7);
+      }
+      #catscene .cat {
+        position: absolute;
+        left: 10px;
+        top: 30px;
+        overflow: visible;
+        filter: drop-shadow(0 0 6px rgba(255, 59, 78, 0.45));
+      }
+      #catscene .cat * {
+        transform-box: view-box;
+      }
+      #catscene .tail {
+        transform-origin: 18px 66px;
+        animation: swish 1.6s ease-in-out infinite alternate;
+      }
+      #catscene .head {
+        transform-origin: 62px 50px;
+        animation: look 3.2s ease-in-out infinite;
+      }
+      #catscene .paw {
+        transform-origin: 64px 56px;
+        animation: swipe 3.2s ease-in-out infinite;
+      }
+      #catscene .cb {
+        position: absolute;
+        left: 80px;
+        top: 46px;
+        animation:
+          flit 3.2s ease-in-out infinite,
+          appear 0.6s ease-out;
+      }
+      #catscene .cb .wing {
+        transform-origin: 50px 50px;
+        animation: flap 0.35s ease-in-out infinite alternate;
+      }
+      #catscene .ht {
+        position: absolute;
+        left: 78px;
+        top: 60px;
+        color: var(--red);
+        font-style: normal;
+        font-size: 14px;
+        opacity: 0;
+      }
+      #catscene .ht:nth-of-type(2) {
+        left: 92px;
+        top: 66px;
+      }
+      #catscene .ht:nth-of-type(3) {
+        left: 70px;
+        top: 70px;
+      }
+      @keyframes swish {
+        from {
+          transform: rotate(-12deg);
+        }
+        to {
+          transform: rotate(14deg);
+        }
+      }
+      @keyframes look {
+        0%,
+        100% {
+          transform: rotate(0);
+        }
+        30% {
+          transform: rotate(-8deg);
+        }
+        44% {
+          transform: rotate(-14deg);
+        }
+        60% {
+          transform: rotate(-2deg);
+        }
+      }
+      @keyframes swipe {
+        0%,
+        36% {
+          transform: rotate(0);
+        }
+        44%,
+        52% {
+          transform: rotate(-105deg);
+        }
+        66%,
+        100% {
+          transform: rotate(0);
+        }
+      }
+      @keyframes flit {
+        0% {
+          transform: translate(0, 6px);
+        }
+        28% {
+          transform: translate(8px, -6px);
+        }
+        42% {
+          transform: translate(-4px, 12px);
+        }
+        52% {
+          transform: translate(24px, -10px);
+        }
+        76% {
+          transform: translate(10px, 8px);
+        }
+        100% {
+          transform: translate(0, 6px);
+        }
+      }
+      @keyframes appear {
+        from {
+          opacity: 0;
+        }
+      }
+      #catscene.caught .tail {
+        animation-duration: 0.3s;
+      }
+      #catscene.caught .paw {
+        animation: slam 0.5s ease-out forwards;
+      }
+      #catscene.caught .head {
+        animation: nod 0.5s ease-out forwards;
+      }
+      #catscene.caught .cb {
+        animation: trap 0.5s ease-in forwards;
+      }
+      #catscene.caught .cat {
+        animation: hop 0.5s ease-out;
+      }
+      #catscene.caught .ht {
+        animation: heart 1.4s ease-out 0.45s forwards;
+      }
+      #catscene.caught .ht:nth-of-type(2) {
+        animation-delay: 0.65s;
+      }
+      #catscene.caught .ht:nth-of-type(3) {
+        animation-delay: 0.85s;
+      }
+      #catscene.freed .cb {
+        animation: escape 1.1s ease-in forwards;
+      }
+      #catscene.freed .head {
+        animation: lookup 1.1s ease-out forwards;
+      }
+      @keyframes slam {
+        0% {
+          transform: rotate(0);
+        }
+        55% {
+          transform: rotate(-108deg);
+        }
+        100% {
+          transform: rotate(-86deg);
+        }
+      }
+      @keyframes nod {
+        to {
+          transform: rotate(8deg);
+        }
+      }
+      @keyframes trap {
+        0% {
+          transform: translate(0, 6px) scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: translate(-5px, 20px) scale(0.2);
+          opacity: 0;
+        }
+      }
+      @keyframes hop {
+        0% {
+          transform: translateY(0);
+        }
+        35% {
+          transform: translateY(-12px) scale(1.05, 0.96);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+      @keyframes heart {
+        0% {
+          opacity: 0;
+          transform: translateY(0) scale(0.6);
+        }
+        20% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-34px) scale(1);
+        }
+      }
+      @keyframes escape {
+        0% {
+          transform: translate(-5px, 20px) scale(0.2);
+          opacity: 0;
+        }
+        15% {
+          opacity: 1;
+          transform: translate(-2px, 14px) scale(0.7);
+        }
+        100% {
+          transform: translate(60px, -60px) scale(1);
+          opacity: 0;
+        }
+      }
+      @keyframes lookup {
+        to {
+          transform: rotate(-16deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #catscene {
+          display: none;
+        }
+      }
+      /* Memory game */
+      .mtop {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.2rem;
+        flex-wrap: wrap;
+      }
+      .mstat {
+        color: var(--muted);
+      }
+      .mstat b {
+        color: var(--red);
+        font: 500 1.5rem var(--serif);
+      }
+      .mgrid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.6rem;
+      }
+      .tile {
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        border: 1px solid var(--crimson);
+        border-radius: 12px;
+        background: linear-gradient(160deg, var(--crimson), var(--oxblood));
+        font-size: clamp(1.4rem, 4vw, 2rem);
+        color: var(--text);
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+      .tile:hover {
+        transform: translateY(-3px);
+      }
+      .tile:not(.up)::before {
+        content: "❦";
+        color: var(--rose);
+        font-size: 1.5rem;
+      }
+      .tile.up {
+        background: var(--ink);
+        animation: tflip 0.35s ease-out;
+      }
+      .tile.done {
+        border-color: var(--red);
+        box-shadow: 0 0 14px rgba(255, 59, 78, 0.5);
+      }
+      @keyframes tflip {
+        from {
+          transform: rotateY(90deg);
+        }
+        to {
+          transform: rotateY(0);
+        }
+      }
+      #mmsg {
+        text-align: center;
+        font: italic 500 1.4rem var(--serif);
+        min-height: 2rem;
+        margin-top: 1.1rem;
+        color: var(--blush);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tile.up {
+          animation: none;
+        }
+      }
+      /* Contact form and tablet layout */
+      .cgrid {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 2.5rem;
+        align-items: start;
+        text-align: left;
+      }
+      .cinfo p {
+        color: var(--muted);
+        margin: 0 0 1.2rem;
+      }
+      .cinfo .cloc {
+        margin-top: 1.2rem;
+      }
+      .cform {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        padding: 1.8rem;
+        border-radius: 28px 4px 28px 4px;
+        background: linear-gradient(160deg, var(--wine), var(--ink));
+        border: 1px solid rgba(209, 26, 47, 0.35);
+      }
+      .cform label {
+        font-size: 0.9rem;
+        color: var(--rose);
+        margin-top: 0.6rem;
+      }
+      .cform input,
+      .cform textarea {
+        width: 100%;
+        padding: 0.7rem 0.9rem;
+        border-radius: 10px;
+        border: 1px solid rgba(209, 26, 47, 0.45);
+        background: var(--black);
+        color: var(--text);
+        font: inherit;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      .cform input:hover,
+      .cform textarea:hover {
+        border-color: var(--red);
+      }
+      .cform input:focus,
+      .cform textarea:focus {
+        outline: none;
+        border-color: var(--red);
+        box-shadow: 0 0 0 3px rgba(255, 59, 78, 0.25);
+      }
+      .cform .bad {
+        border-color: var(--scarlet);
+        box-shadow: 0 0 0 3px rgba(209, 26, 47, 0.35);
+      }
+      #cstat {
+        min-height: 1.4rem;
+        margin: 0.6rem 0;
+        font-size: 0.95rem;
+        color: var(--rose);
+      }
+      .cform .btn {
+        align-self: flex-start;
+      }
+      @media (max-width: 1024px) {
+        .hero {
+          gap: 1.5rem;
+        }
+        .hero .pframe {
+          width: min(100%, 280px);
+        }
+        .skills {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 900px) {
+        .proj {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 760px) {
+        .cgrid {
+          grid-template-columns: 1fr;
+        }
+        .skills {
+          grid-template-columns: 1fr;
+        }
+      }
+      /* ---------- Small helpers (replace inline styles in index.html) ---------- */
+      .bar i {
+        width: var(--level);
+      }
+      .project-title {
+        font: 500 1.8rem var(--serif);
+        color: var(--rose);
+        margin: 0 0 0.6rem;
+      }
+      .project-meta {
+        color: var(--muted);
+      }
+      .proj--spaced {
+        margin-top: 3.5rem;
+      }
+      /* ---------- Top navigation bar ---------- */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        padding: 0.7rem clamp(1rem, 4vw, 3rem);
+        background: linear-gradient(var(--black), rgba(5, 2, 3, 0.8));
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid rgba(209, 26, 47, 0.25);
+      }
+      nav div {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+      }
+      nav a {
+        padding: 0.45rem 1.1rem;
+        border: 1px solid transparent;
+        border-radius: 12px;
+        color: var(--muted);
+        text-decoration: none;
+        font: italic 500 1.15rem var(--serif);
+        transition:
+          color 0.2s,
+          background 0.2s,
+          border-color 0.2s;
+      }
+      nav a:hover {
+        color: var(--blush);
+        border-color: rgba(209, 26, 47, 0.5);
+      }
+      nav a.on {
+        color: var(--blush);
+        background: var(--wine);
+        border-color: var(--crimson);
+      }
+      @media (max-width: 760px) {
+        nav a {
+          padding: 0.35rem 0.7rem;
+          font-size: 1rem;
+        }
+      }
+      /* Ledge the cat sits on when it appears under a navigation link */
+      #catscene.below::after {
+        content: "";
+        position: absolute;
+        left: 10px;
+        right: 30px;
+        bottom: 0;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--crimson);
+        box-shadow: 0 0 8px var(--red);
+      }
+      /* ---------- About page ---------- */
+      .about-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.4rem 1rem;
+        border: 1px solid var(--crimson);
+        border-radius: 999px;
+        background: rgba(74, 10, 21, 0.45);
+        color: var(--rose);
+        font-size: 0.95rem;
+      }
+      .about-title {
+        font: 300 clamp(2.4rem, 6vw, 4.6rem) / 1.02 var(--serif);
+        margin: 1rem 0 2.5rem;
+        color: var(--blush);
+      }
+      .about-title em {
+        font-style: italic;
+        font-weight: 500;
+        padding-right: 0.1em;
+        background: linear-gradient(
+          100deg,
+          var(--rose),
+          var(--red),
+          var(--crimson)
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .about-grid {
+        display: grid;
+        grid-template-columns: minmax(220px, 0.9fr) 1.1fr 1.1fr;
+        gap: clamp(1.5rem, 4vw, 3rem);
+        align-items: start;
+      }
+      .about-photo {
+        margin: 0;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        border: 2px solid var(--crimson);
+        border-radius: 12px;
+        background: var(--ink);
+        box-shadow:
+          0 0 0 8px var(--ink),
+          0 0 0 9px var(--scarlet),
+          0 24px 60px rgba(209, 26, 47, 0.3);
+      }
+      .about-photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 40%;
+      }
+      .about-photo img:not([src]) {
+        display: none;
+      }
+      .about-lead {
+        font: 400 1.5rem / 1.45 var(--serif);
+        color: var(--text);
+      }
+      .about-lead strong {
+        color: var(--red);
+        font-weight: 600;
+      }
+      .about-col p {
+        margin: 0 0 1.2rem;
+        color: var(--muted);
+      }
+      .about-col p.about-lead {
+        color: var(--text);
+      }
+      .about-list {
+        display: grid;
+        gap: 0.9rem;
+        margin: 1.5rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .about-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.8rem;
+      }
+      .about-list svg {
+        flex: none;
+        width: 20px;
+        height: 20px;
+        margin-top: 0.25rem;
+        fill: none;
+        stroke: var(--red);
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      @media (max-width: 1024px) {
+        .about-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .about-photo {
+          grid-column: 1 / -1;
+          width: min(100%, 280px);
+        }
+      }
+      @media (max-width: 760px) {
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ---------- Calculator ---------- */
+      .calc {
+        max-width: 340px;
+      }
+      .calc-screen {
+        margin-bottom: 1rem;
+        padding: 1rem 1.2rem;
+        overflow: hidden;
+        border: 1px solid rgba(209, 26, 47, 0.4);
+        border-radius: 12px;
+        background: var(--black);
+        text-align: right;
+      }
+      .calc-expr {
+        min-height: 1.4rem;
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+      .calc-out {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        font: 500 2.4rem / 1.2 var(--serif);
+        color: var(--blush);
+      }
+      .calc-keys {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.6rem;
+      }
+      .key {
+        padding: 0.9rem 0;
+        border: 1px solid var(--crimson);
+        border-radius: 12px;
+        background: var(--ink);
+        color: var(--text);
+        font: 500 1.2rem var(--sans);
+        cursor: pointer;
+        transition:
+          transform 0.15s,
+          background 0.2s;
+      }
+      .key:hover {
+        background: var(--oxblood);
+        transform: translateY(-2px);
+      }
+      .key:active {
+        transform: scale(0.95);
+      }
+      .key.fn {
+        color: var(--rose);
+      }
+      .key.op {
+        color: var(--red);
+        border-color: var(--scarlet);
+      }
+      .key.eq {
+        border-color: transparent;
+        background: linear-gradient(120deg, var(--scarlet), var(--crimson));
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="sky" aria-hidden="true"></div>
+
+    <div id="veil" aria-hidden="true">
+      <div class="vc">
+        <svg class="vb" width="64" height="64" viewBox="0 0 100 100">
+          <g class="wing">
+            <path
+              d="M50 50C30 10 5 10 8 35C10 52 35 58 50 50Z"
+              fill="#ff3b4e"
+            />
+            <path
+              d="M50 52C32 62 18 90 38 90C52 90 52 66 50 52Z"
+              fill="#8c0f26"
+            />
+          </g>
+          <g transform="translate(100 0) scale(-1 1)">
+            <g class="wing">
+              <path
+                d="M50 50C30 10 5 10 8 35C10 52 35 58 50 50Z"
+                fill="#ff3b4e"
+              />
+              <path
+                d="M50 52C32 62 18 90 38 90C52 90 52 66 50 52Z"
+                fill="#8c0f26"
+              />
+            </g>
+          </g>
+          <rect x="48" y="34" width="4" height="40" rx="2" fill="#050203" />
+        </svg>
+        <p id="vtext">Loading…</p>
+        <div class="bar2"><i></i></div>
+      </div>
+    </div>
+    <nav aria-label="Main">
+      <div>
+        <a href="#top" class="on">Home</a><a href="#about">About</a
+        ><a href="#education">Education</a><a href="#skills">Skills</a
+        ><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+    <main>
+      <header class="hero" id="top">
+        <div class="intro">
+          <p class="role">Curriculum Vitae, 2026</p>
+          <h1>Maritchel<span>D. Cabilan</span></h1>
+          <p class="tag">
+            Front-end developer with a taste for roses and thorns.
+          </p>
+          <p class="lede">
+            I’m a BS Information Technology student who builds clean, responsive
+            websites with HTML, CSS, and JavaScript. Every page I make is
+            careful in its details.
+          </p>
+          <div class="btns">
+            <a class="lnk" href="#projects">View my work</a
+            ><a class="lnk" href="#contact">Say hello</a>
+          </div>
+        </div>
+        <div class="pframe">
+          <figure class="portrait" id="portrait">
+            <img
+              id="pic"
+              src="data:image/jpeg;base64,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"
+              alt="Portrait of Maritchel D. Cabilan"
+            />
+            <label class="ph" for="up"><b>M</b>Add your photo</label>
+            <label class="chg" for="up">Change photo</label>
+            <input id="up" type="file" accept="image/*" hidden />
+          </figure>
+        </div>
+      </header>
+
+      <section id="about">
+        <span class="about-pill"
+          ><span aria-hidden="true">❦</span> About me</span
+        >
+        <h2 class="about-title">
+          Behind the code, <em>beneath the thorns</em>
+        </h2>
+        <div class="about-grid">
+          <figure class="about-photo">
+            <img id="pic2" alt="Portrait of Maritchel D. Cabilan" />
+          </figure>
+
+          <div class="about-col">
+            <p class="about-lead">
+              Hi! I’m <strong>Maritchel D. Cabilan</strong>, a BS Information
+              Technology student and front-end developer from the Philippines.
+            </p>
+            <p>
+              I enjoy turning ideas into websites that are clear, responsive,
+              and a little bit dramatic. Along the way I have built games, a
+              contact form, and animated pages with HTML, CSS, and JavaScript.
+            </p>
+          </div>
+
+          <div class="about-col">
+            <p>
+              I care about the small details: spacing, motion, and how a page
+              feels when you use it. I learn quickly, I work well with others,
+              and I am always exploring new tools to grow.
+            </p>
+            <p>
+              This CV is one of my own projects. Try the games on the Projects
+              page, and watch out for the cat.
+            </p>
+            <ul class="about-list">
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"
+                  />
+                  <circle cx="12" cy="11" r="2" />
+                </svg>
+                Philippines
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 9l10-5 10 5-10 5z" />
+                  <path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5" />
+                </svg>
+                BS Information Technology
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="7" width="18" height="13" rx="2" />
+                  <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
+                </svg>
+                Looking for my first full-time developer role
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="M3 7l9 6 9-6" />
+                </svg>
+                maritchel.cabilan@nmsc.edu.ph
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="education">
+        <h2>Education</h2>
+        <div class="timeline">
+          <article>
+            <h3>Bachelor of Science in Information Technology</h3>
+            <small>University of Nortwestern Mindanao (UNM) · 2025 – 2029</small>
+            <p>
+              Coursework in web development, databases, programming, and systems
+              analysis.
+            </p>
+          </article>
+          <article>
+            <h3>Senior High School</h3>
+            <small>Kapatagan National Highschool · 2023 – 2025</small>
+            <p>Completed Information Communication Technology(ICT) major of Computer System Servicing , which focuses on computer hardware and technical studies.</p>
+          </article>
+          <article>
+            <h3>Junior Highschool</h3>
+            <small>Kapatagan National Highschool · 2018 – 2023</small>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills">
+        <h2>Skills</h2>
+        <div class="skills">
+          <div class="skill">
+            <h3>Front-end</h3>
+            <div class="bar"><i style="--level: 85%"></i></div>
+            <span>HTML, CSS, JavaScript, responsive design</span>
+          </div>
+          <div class="skill">
+            <h3>Back-end</h3>
+            <div class="bar"><i style="--level: 65%"></i></div>
+            <span>PHP, MySQL, basic APIs</span>
+          </div>
+          <div class="skill">
+            <h3>Tools</h3>
+            <div class="bar"><i style="--level: 75%"></i></div>
+            <span>Git, GitHub, VS Code, Vercel</span>
+          </div>
+          <div class="skill">
+            <h3>Soft skills</h3>
+            <div class="bar"><i style="--level: 90%"></i></div>
+            <span>Teamwork, communication, time management</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>Projects</h2>
+        <div class="proj">
+          <div>
+            <h3 class="project-title">Rock Paper Scissors</h3>
+            <p>
+              A fully working game built with HTML, CSS, and JavaScript. The
+              computer picks at random, the score updates after every round, and
+              you can reset to start over. Try it on the right.
+            </p>
+            <p class="project-meta">
+              Tools: JavaScript, CSS animation, DOM events.
+            </p>
+          </div>
+          <div class="game" role="group" aria-label="Rock Paper Scissors game">
+            <div class="choices">
+              <button data-m="rock" aria-label="Rock">✊</button>
+              <button data-m="paper" aria-label="Paper">✋</button>
+              <button data-m="scissors" aria-label="Scissors">✌️</button>
+            </div>
+            <button class="btn reset" id="rs">Reset game</button>
+            <div class="score">
+              <div><strong id="sp">0</strong>You</div>
+              <div><strong id="st">0</strong>Ties</div>
+              <div><strong id="sc">0</strong>Computer</div>
+            </div>
+            <div class="arena">
+              <span id="pa" aria-hidden="true">❔</span><em>vs</em
+              ><span id="ca" aria-hidden="true">❔</span>
+            </div>
+            <div id="msg" role="status" aria-live="polite">
+              Choose your move
+            </div>
+          </div>
+        </div>
+        <div class="proj proj--spaced">
+          <div>
+            <h3 class="project-title">Memory Match</h3>
+            <p>
+              A card game where you flip two cards at a time and look for
+              matching pairs. It counts your moves, flips wrong guesses back
+              over, and tells you when you have found all 8 pairs.
+            </p>
+            <p class="project-meta">
+              Tools: JavaScript arrays and timers, CSS Grid, CSS animation.
+            </p>
+          </div>
+          <div class="game" role="group" aria-label="Memory Match game">
+            <div class="mtop">
+              <button class="btn" id="mr" type="button">New game</button>
+              <div class="mstat">
+                Moves <b id="mm">0</b> · Pairs <b id="mp">0</b>/8
+              </div>
+            </div>
+            <div class="mgrid" id="mg"></div>
+            <div id="mmsg" role="status" aria-live="polite">
+              Find all the pairs
+            </div>
+          </div>
+        </div>
+
+        <div class="proj proj--spaced">
+          <div>
+            <h3 class="project-title">Calculator</h3>
+            <p>
+              A working calculator for everyday math. It adds, subtracts,
+              multiplies, divides, finds percentages, handles decimals and
+              negative numbers, and shows a message instead of crashing when you
+              divide by zero. You can click the keys or type on your keyboard.
+            </p>
+            <p class="project-meta">
+              Tools: JavaScript functions and state, CSS Grid, keyboard events.
+            </p>
+          </div>
+          <div class="game calc" role="group" aria-label="Calculator">
+            <div class="calc-screen">
+              <div class="calc-expr" id="calcExpr">&nbsp;</div>
+              <output class="calc-out" id="calcOut">0</output>
+            </div>
+            <div class="calc-keys" id="calcKeys">
+              <button
+                type="button"
+                class="key fn"
+                data-k="AC"
+                aria-label="Clear all"
+              >
+                AC
+              </button>
+              <button
+                type="button"
+                class="key fn"
+                data-k="back"
+                aria-label="Backspace"
+              >
+                ⌫
+              </button>
+              <button
+                type="button"
+                class="key fn"
+                data-k="%"
+                aria-label="Percent"
+              >
+                %
+              </button>
+              <button
+                type="button"
+                class="key op"
+                data-k="/"
+                aria-label="Divide"
+              >
+                ÷
+              </button>
+              <button type="button" class="key" data-k="7" aria-label="7">
+                7
+              </button>
+              <button type="button" class="key" data-k="8" aria-label="8">
+                8
+              </button>
+              <button type="button" class="key" data-k="9" aria-label="9">
+                9
+              </button>
+              <button
+                type="button"
+                class="key op"
+                data-k="*"
+                aria-label="Multiply"
+              >
+                ×
+              </button>
+              <button type="button" class="key" data-k="4" aria-label="4">
+                4
+              </button>
+              <button type="button" class="key" data-k="5" aria-label="5">
+                5
+              </button>
+              <button type="button" class="key" data-k="6" aria-label="6">
+                6
+              </button>
+              <button
+                type="button"
+                class="key op"
+                data-k="-"
+                aria-label="Subtract"
+              >
+                −
+              </button>
+              <button type="button" class="key" data-k="1" aria-label="1">
+                1
+              </button>
+              <button type="button" class="key" data-k="2" aria-label="2">
+                2
+              </button>
+              <button type="button" class="key" data-k="3" aria-label="3">
+                3
+              </button>
+              <button type="button" class="key op" data-k="+" aria-label="Add">
+                +
+              </button>
+              <button
+                type="button"
+                class="key fn"
+                data-k="sign"
+                aria-label="Toggle plus or minus"
+              >
+                ±
+              </button>
+              <button type="button" class="key" data-k="0" aria-label="0">
+                0
+              </button>
+              <button
+                type="button"
+                class="key"
+                data-k="."
+                aria-label="Decimal point"
+              >
+                .
+              </button>
+              <button
+                type="button"
+                class="key eq"
+                data-k="="
+                aria-label="Equals"
+              >
+                =
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact">
+        <h2>Let’s work together</h2>
+        <div class="cgrid">
+          <div class="cinfo">
+            <p>
+              Have a project, an opportunity, or a question? Send me a message
+              and I will reply as soon as I can.
+            </p>
+            <a class="mail" href="mailto:maritchel.cabilan@nmsc.edu.ph"
+              >maritchel.cabilan@nmsc.edu.ph</a
+            >
+            <p class="cloc">Philippines</p>
+          </div>
+          <form id="cf" class="cform" novalidate>
+            <label for="cn">Name</label>
+            <input
+              id="cn"
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+            />
+            <label for="ce">Email</label>
+            <input
+              id="ce"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+            />
+            <label for="cs">Subject</label>
+            <input id="cs" name="subject" type="text" required />
+            <label for="cm">Message</label>
+            <textarea id="cm" name="message" rows="5" required></textarea>
+            <p id="cstat" role="status" aria-live="polite"></p>
+            <button class="btn fill" type="submit">Send message</button>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer>© 2026 Maritchel D. Cabilan</footer>
+
+    <script>
+
+      (() => {
+        "use strict";
+
+        /* ---------- 1. Helpers and settings ---------- */
+        const $ = (id) => document.getElementById(id);
+        const rand = (min, max) => min + Math.random() * (max - min);
+        const reduceMotion = matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+
+        const EMAIL = "maritchel.cabilan@nmsc.edu.ph";
+
+        function butterflySVG(
+          size,
+          upper,
+          lower,
+          { spots = false, className = "" } = {},
+        ) {
+          const wing = `
+      <g class="wing">
+        <path d="M50 50C30 10 5 10 8 35C10 52 35 58 50 50Z" fill="${upper}"/>
+        <path d="M50 52C32 62 18 90 38 90C52 90 52 66 50 52Z" fill="${lower}"/>
+        ${spots ? `<circle cx="26" cy="32" r="5" fill="${lower}" opacity=".7"/>` : ""}
+      </g>`;
+          return `
+      <svg class="${className}" width="${size}" height="${size}" viewBox="0 0 100 100">
+        ${wing}
+        <g transform="translate(100 0) scale(-1 1)">${wing}</g>
+        <rect x="48" y="34" width="4" height="40" rx="2" fill="#050203"/>
+      </svg>`;
+        }
+        const sky = $("sky");
+        const PALETTE = [
+          ["#ff3b4e", "#8c0f26"],
+          ["#d11a2f", "#4a0a15"],
+          ["#ff8a96", "#d11a2f"],
+          ["#ffd3d8", "#ff3b4e"],
+          ["#8c0f26", "#050203"],
+          ["#ff5a6a", "#2a0710"],
+        ];
+        const BURST_SELECTOR = ".btn, nav a, .choices button";
+        let butterflies = [];
+
+        function spawnButterfly(index) {
+          const [upper, lower] = PALETTE[index % PALETTE.length];
+          const size = rand(18, 34);
+          const el = document.createElement("div");
+          el.className = "bf";
+          el.style.setProperty("--f", `${rand(0.45, 0.9)}s`); // wing flap speed
+          el.innerHTML = butterflySVG(size, upper, lower, { spots: true });
+          sky.appendChild(el);
+
+          const butterfly = {
+            el,
+            x: rand(0, innerWidth),
+            y: rand(0, innerHeight),
+            angle: rand(0, Math.PI * 2),
+            t: rand(0, 100),
+            speed: rand(0.35, 0.75),
+          };
+          butterflies.push(butterfly);
+          return butterfly;
+        }
+
+        function burst(x, y) {
+          if (butterflies.length > 60) return;
+          for (let i = 0; i < 6; i++) {
+            Object.assign(spawnButterfly(i), {
+              x,
+              y,
+              angle: (i / 6) * Math.PI * 2 + Math.random() * 0.5,
+              speed: rand(2, 3.5),
+              life: rand(300, 400),
+            });
+          }
+        }
+
+        function animateButterflies() {
+          const margin = 60;
+          butterflies.forEach((b) => {
+            b.t += 0.02;
+            b.angle +=
+              Math.sin(b.t * 1.3) * 0.05 + (Math.random() - 0.5) * 0.04;
+            if (!reduceMotion) {
+              b.x += Math.cos(b.angle) * b.speed;
+              b.y += Math.sin(b.angle) * b.speed * 0.8 - 0.15;
+            }
+
+            if (b.life !== undefined) {
+              b.life -= 1;
+              b.speed = Math.max(0.6, b.speed * 0.985);
+              b.el.style.opacity = Math.min(1, b.life / 90);
+              if (b.life <= 0) {
+                b.dead = true;
+                b.el.remove();
+              }
+            }
+
+            if (b.x < -margin) b.x = innerWidth + margin;
+            if (b.x > innerWidth + margin) b.x = -margin;
+            if (b.y < -margin) b.y = innerHeight + margin;
+            if (b.y > innerHeight + margin) b.y = -margin;
+
+            const tilt =
+              (Math.atan2(Math.sin(b.angle), Math.cos(b.angle)) * 180) /
+                Math.PI +
+              90;
+            const bob = Math.sin(b.t * 3) * 6;
+            b.el.style.transform = `translate(${b.x}px, ${b.y + bob}px) rotate(${tilt * 0.35}deg)`;
+          });
+          butterflies = butterflies.filter((b) => !b.dead);
+          requestAnimationFrame(animateButterflies);
+        }
+
+        const startCount = innerWidth < 600 ? 4 : 7;
+        for (let i = 0; i < startCount; i++) spawnButterfly(i);
+        animateButterflies();
+
+        document.addEventListener("click", (e) => {
+          const target = e.target.closest(BURST_SELECTOR);
+          if (!target) return;
+          const r = target.getBoundingClientRect();
+          burst(r.left + r.width / 2 - 20, r.top + r.height / 2 - 20);
+        });
+        const figure = $("portrait");
+        const photo = $("pic");
+        const aboutPhoto = $("pic2");
+        const showPhoto = () => {
+          figure.classList.add("has");
+          aboutPhoto.src = photo.src; // the About page reuses the same picture
+        };
+
+        photo.addEventListener("load", showPhoto);
+        photo.addEventListener("error", () => figure.classList.remove("has"));
+        if (photo.complete && photo.naturalWidth) showPhoto();
+
+        $("up").addEventListener("change", (e) => {
+          const file = e.target.files[0];
+          if (file) photo.src = URL.createObjectURL(file);
+        });
+
+        const PAGES = [
+          "top",
+          "about",
+          "education",
+          "skills",
+          "projects",
+          "contact",
+        ];
+        const pageEls = PAGES.map($);
+        const navLinks = document.querySelectorAll("nav div a");
+        const veil = $("veil");
+        const loadBar = veil.querySelector(".bar2 i");
+        const EASE = "cubic-bezier(.7, 0, .2, 1)";
+        let currentPage = null;
+        let busy = false;
+
+        const pageFromHash = () => {
+          const id = location.hash.slice(1);
+          return PAGES.includes(id) ? id : "top";
+        };
+
+        function showPage(id) {
+          pageEls.forEach((page) => {
+            const active = page.id === id;
+            page.classList.remove("page-in");
+            page.classList.toggle("active", active);
+            if (active) {
+              void page.offsetWidth; // restart the fade-in animation
+              page.classList.add("page-in");
+            }
+          });
+          navLinks.forEach((a) =>
+            a.classList.toggle("on", a.getAttribute("href") === `#${id}`),
+          );
+          window.scrollTo(0, 0);
+          currentPage = id;
+        }
+
+        function liftCurtain() {
+          const lift = veil.animate(
+            [
+              { transform: "translateY(0)" },
+              { transform: "translateY(-100%)" },
+            ],
+            { duration: 650, easing: EASE, fill: "forwards" },
+          );
+          lift.onfinish = () => {
+            busy = false;
+            if (pageFromHash() !== currentPage) goTo(pageFromHash()); // a click happened meanwhile
+          };
+        }
+
+        function fillLoadBar(done) {
+          loadBar.animate(
+            [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+            {
+              duration: 700,
+              easing: "ease-in-out",
+              fill: "forwards",
+            },
+          );
+          setTimeout(done, 750);
+        }
+
+        function goTo(id) {
+          if (id === currentPage) return;
+          if (reduceMotion) return showPage(id);
+          if (busy) return;
+
+          busy = true;
+          veil.getAnimations().forEach((a) => a.cancel());
+          const drop = veil.animate(
+            [{ transform: "translateY(100%)" }, { transform: "translateY(0)" }],
+            { duration: 600, easing: EASE, fill: "forwards" },
+          );
+          drop.onfinish = () => {
+            showPage(id);
+            fillLoadBar(liftCurtain);
+          };
+        }
+
+        window.addEventListener("hashchange", () => goTo(pageFromHash()));
+        showPage(pageFromHash());
+        if (!reduceMotion) {
+          busy = true; 
+          fillLoadBar(liftCurtain);
+        }
+
+        const ICONS = { rock: "✊", paper: "✋", scissors: "✌️" };
+        const BEATS = { rock: "scissors", paper: "rock", scissors: "paper" };
+        const MOVES = Object.keys(ICONS);
+        const score = { player: 0, ties: 0, computer: 0 };
+
+        function renderScore() {
+          $("sp").textContent = score.player;
+          $("st").textContent = score.ties;
+          $("sc").textContent = score.computer;
+        }
+
+        function playRound(playerMove) {
+          const computerMove = MOVES[Math.floor(Math.random() * MOVES.length)];
+          const message = $("msg");
+          $("pa").textContent = ICONS[playerMove];
+          $("ca").textContent = ICONS[computerMove];
+          message.className = "";
+
+          if (playerMove === computerMove) {
+            score.ties++;
+            message.textContent = "It’s a tie";
+          } else if (BEATS[playerMove] === computerMove) {
+            score.player++;
+            message.textContent = "You win this round!";
+            message.className = "win";
+          } else {
+            score.computer++;
+            message.textContent = "Computer wins this round";
+            message.className = "lose";
+          }
+          renderScore();
+        }
+
+        document.querySelectorAll(".choices button").forEach((button) => {
+          button.addEventListener("click", () => playRound(button.dataset.m));
+        });
+
+        $("rs").addEventListener("click", () => {
+          Object.assign(score, { player: 0, ties: 0, computer: 0 });
+          renderScore();
+          $("pa").textContent = "❔";
+          $("ca").textContent = "❔";
+          $("msg").className = "";
+          $("msg").textContent = "Choose your move";
+        });
+
+        /* ---------- 6. Memory Match ---------- */
+        const SYMBOLS = ["🦋", "🌹", "🗡️", "🦇", "🕯️", "🌙", "🔮", "🐈‍⬛"];
+        const board = $("mg");
+        const memoryMessage = $("mmsg");
+        let firstCard = null;
+        let locked = false;
+        let moves = 0;
+        let pairs = 0;
+
+        function shuffle(list) {
+          for (let i = list.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [list[i], list[j]] = [list[j], list[i]];
+          }
+          return list;
+        }
+
+        function setFaceUp(card, faceUp) {
+          card.classList.toggle("up", faceUp);
+          card.textContent = faceUp ? card.dataset.v : "";
+          card.setAttribute(
+            "aria-label",
+            faceUp ? card.dataset.v : "Hidden card",
+          );
+        }
+
+        function flipCard(card) {
+          if (locked || card.classList.contains("up")) return;
+          setFaceUp(card, true);
+
+          if (!firstCard) {
+            firstCard = card;
+            return;
+          }
+
+          moves++;
+          $("mm").textContent = moves;
+
+          if (firstCard.dataset.v === card.dataset.v) {
+            firstCard.classList.add("done");
+            card.classList.add("done");
+            pairs++;
+            $("mp").textContent = pairs;
+            firstCard = null;
+            if (pairs === SYMBOLS.length) {
+              memoryMessage.textContent = `You found them all in ${moves} moves!`;
+              memoryMessage.className = "win";
+            }
+          } else {
+            const previous = firstCard;
+            firstCard = null;
+            locked = true;
+            setTimeout(() => {
+              setFaceUp(previous, false);
+              setFaceUp(card, false);
+              locked = false;
+            }, 800);
+          }
+        }
+
+        function newMemoryGame() {
+          board.innerHTML = "";
+          firstCard = null;
+          locked = false;
+          moves = 0;
+          pairs = 0;
+          $("mm").textContent = 0;
+          $("mp").textContent = 0;
+          memoryMessage.textContent = "Find all the pairs";
+          memoryMessage.className = "";
+
+          shuffle([...SYMBOLS, ...SYMBOLS]).forEach((symbol) => {
+            const card = document.createElement("button");
+            card.type = "button";
+            card.className = "tile";
+            card.dataset.v = symbol;
+            card.setAttribute("aria-label", "Hidden card");
+            card.addEventListener("click", () => flipCard(card));
+            board.appendChild(card);
+          });
+        }
+
+        $("mr").addEventListener("click", newMemoryGame);
+        newMemoryGame();
+
+        /* ---------- 7. Calculator ---------- */
+        const calcOut = $("calcOut");
+        const calcExpr = $("calcExpr");
+        const OP_SYMBOLS = { "+": "+", "-": "−", "*": "×", "/": "÷" };
+        const calc = {
+          current: "0",
+          previous: null,
+          op: null,
+          fresh: false,
+          done: false,
+          lastExpr: "",
+        };
+
+        // Rounds away floating point noise, so 0.1 + 0.2 shows 0.3
+        const formatResult = (n) => String(Number(n.toPrecision(12)));
+
+        function compute(a, b, op) {
+          const x = parseFloat(a);
+          const y = parseFloat(b);
+          if (op === "/" && y === 0) return "Error";
+          const result = { "+": x + y, "-": x - y, "*": x * y, "/": x / y }[op];
+          return formatResult(result);
+        }
+
+        function resetCalc() {
+          Object.assign(calc, {
+            current: "0",
+            previous: null,
+            op: null,
+            fresh: false,
+            done: false,
+            lastExpr: "",
+          });
+        }
+
+        function renderCalc() {
+          calcOut.textContent = calc.current;
+          calcExpr.textContent = calc.op
+            ? `${calc.previous} ${OP_SYMBOLS[calc.op]}`
+            : calc.lastExpr || "\u00a0";
+        }
+
+        function pressKey(key) {
+          if (calc.current === "Error") resetCalc();
+
+          if (/^\d$/.test(key)) {
+            if (calc.fresh || calc.done) {
+              calc.current = key;
+              if (calc.done) calc.lastExpr = "";
+              calc.fresh = false;
+              calc.done = false;
+            } else if (calc.current.replace(/[-.]/g, "").length < 12) {
+              calc.current = calc.current === "0" ? key : calc.current + key;
+            }
+          } else if (key === ".") {
+            if (calc.fresh || calc.done) {
+              calc.current = "0.";
+              if (calc.done) calc.lastExpr = "";
+              calc.fresh = false;
+              calc.done = false;
+            } else if (!calc.current.includes(".")) {
+              calc.current += ".";
+            }
+          } else if (key in OP_SYMBOLS) {
+            if (calc.op && !calc.fresh)
+              calc.current = compute(calc.previous, calc.current, calc.op);
+            if (calc.current !== "Error") {
+              calc.previous = calc.current;
+              calc.op = key;
+              calc.fresh = true;
+              calc.done = false;
+              calc.lastExpr = "";
+            }
+          } else if (key === "=") {
+            if (calc.op) {
+              const result = compute(calc.previous, calc.current, calc.op);
+              calc.lastExpr = `${calc.previous} ${OP_SYMBOLS[calc.op]} ${calc.current} =`;
+              Object.assign(calc, {
+                current: result,
+                previous: null,
+                op: null,
+                fresh: false,
+                done: true,
+              });
+            }
+          } else if (key === "%") {
+            calc.current = formatResult(parseFloat(calc.current) / 100);
+          } else if (key === "sign") {
+            if (calc.current !== "0") {
+              calc.current = calc.current.startsWith("-")
+                ? calc.current.slice(1)
+                : `-${calc.current}`;
+            }
+          } else if (key === "back") {
+            if (!calc.fresh && !calc.done) {
+              calc.current =
+                calc.current.length > 1 ? calc.current.slice(0, -1) : "0";
+              if (calc.current === "-") calc.current = "0";
+            }
+          } else if (key === "AC") {
+            resetCalc();
+          }
+          renderCalc();
+        }
+
+        $("calcKeys").addEventListener("click", (e) => {
+          const button = e.target.closest("button[data-k]");
+          if (button) pressKey(button.dataset.k);
+        });
+
+        // Keyboard support (only while the Projects page is open)
+        const KEY_ALIASES = {
+          Enter: "=",
+          "=": "=",
+          Backspace: "back",
+          Escape: "AC",
+          Delete: "AC",
+          "%": "%",
+        };
+        document.addEventListener("keydown", (e) => {
+          if (!$("projects").classList.contains("active")) return;
+          if (
+            e.ctrlKey ||
+            e.metaKey ||
+            e.target.closest("button, input, textarea, a")
+          )
+            return;
+          const key =
+            KEY_ALIASES[e.key] || (/^[\d.+\-*/]$/.test(e.key) ? e.key : null);
+          if (!key) return;
+          e.preventDefault();
+          pressKey(key);
+        });
+
+        /* ---------- 8. Contact form ---------- */
+        const form = $("cf");
+        const formStatus = $("cstat");
+        const FIELDS = ["cn", "ce", "cs", "cm"]; // name, email, subject, message
+        const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+
+          let firstInvalid = null;
+          FIELDS.forEach((id) => {
+            const field = $(id);
+            const value = field.value.trim();
+            const valid =
+              id === "ce" ? EMAIL_PATTERN.test(value) : value.length > 0;
+            field.classList.toggle("bad", !valid);
+            field.setAttribute("aria-invalid", String(!valid));
+            if (!valid && !firstInvalid) firstInvalid = field;
+          });
+
+          if (firstInvalid) {
+            formStatus.textContent =
+              "Please fill in every field with a valid email.";
+            firstInvalid.focus();
+            return;
+          }
+
+          const body = `${$("cm").value}\n\nFrom: ${$("cn").value} (${$("ce").value})`;
+          formStatus.textContent =
+            "Thank you! Opening your email app so you can send it.";
+          location.href =
+            `mailto:${EMAIL}?subject=${encodeURIComponent($("cs").value)}` +
+            `&body=${encodeURIComponent(body)}`;
+          form.reset();
+        });
+
+        form.addEventListener("input", (e) => e.target.classList.remove("bad"));
+
+        /* ---------- Cat that chases the butterfly ---------- */
+        if (!reduceMotion) {
+          const CAT_SELECTOR = ".btn, nav a, .choices button, .lnk, .mail";
+          const CAT_SVG = `
+      <svg class="cat" viewBox="0 0 100 80" width="100" height="80">
+        <g class="tail">
+          <path d="M18 66C2 66 -2 44 10 36" fill="none" stroke="#8c0f26" stroke-width="9" stroke-linecap="round"/>
+          <path d="M18 66C2 66 -2 44 10 36" fill="none" stroke="#1a0509" stroke-width="6.5" stroke-linecap="round"/>
+        </g>
+        <ellipse cx="38" cy="58" rx="27" ry="19" fill="#1a0509" stroke="#8c0f26" stroke-width="1.2"/>
+        <ellipse cx="24" cy="64" rx="15" ry="13" fill="#1a0509" stroke="#8c0f26" stroke-width="1.2"/>
+        <rect x="52" y="62" width="9" height="16" rx="4.5" fill="#1a0509" stroke="#8c0f26" stroke-width="1.2"/>
+        <g class="head">
+          <polygon points="50,30 51,13 63,25" fill="#1a0509" stroke="#8c0f26" stroke-width="1.2"/>
+          <polygon points="65,25 77,13 77,32" fill="#1a0509" stroke="#8c0f26" stroke-width="1.2"/>
+          <polygon points="53,26 53,18 59,24" fill="#8c0f26"/>
+          <circle cx="62" cy="38" r="15" fill="#1a0509" stroke="#8c0f26" stroke-width="1.2"/>
+          <ellipse cx="56" cy="38" rx="3.2" ry="4.4" fill="#ff3b4e"/>
+          <ellipse cx="69" cy="38" rx="3.2" ry="4.4" fill="#ff3b4e"/>
+          <rect x="55.3" y="35" width="1.4" height="6" fill="#050203"/>
+          <rect x="68.3" y="35" width="1.4" height="6" fill="#050203"/>
+          <polygon points="60,44 64,44 62,46.5" fill="#ff8a96"/>
+          <path d="M70 45L86 42M70 47L86 48M54 45L40 42M54 47L40 48" stroke="#c4283c" stroke-width=".7" fill="none"/>
+        </g>
+        <g class="paw">
+          <rect x="60" y="52" width="9" height="24" rx="4.5" fill="#1a0509" stroke="#8c0f26" stroke-width="1.2"/>
+        </g>
+      </svg>`;
+
+          const scene = document.createElement("div");
+          scene.id = "catscene";
+          scene.setAttribute("aria-hidden", "true");
+          scene.innerHTML =
+            CAT_SVG +
+            butterflySVG(26, "#ff8a96", "#d11a2f", { className: "cb" }) +
+            '<i class="ht">♥</i><i class="ht">♥</i><i class="ht">♥</i>';
+          document.body.appendChild(scene);
+
+          let hovered = null;
+          let hideTimer = null;
+          let releaseTimer = null;
+          let resetTimer = null;
+
+          // Puts the cat on top of the element (or beside it for the side navigation).
+          function placeCat(el) {
+            const r = el.getBoundingClientRect();
+            const inNav = Boolean(el.closest("nav"));
+            scene.classList.toggle("below", inNav);
+            let x;
+            let y;
+            if (inNav) {
+              // The nav sits at the top of the screen, so the cat sits below the link.
+              x = r.left + r.width / 2 - 70;
+              y = r.bottom - 25;
+            } else {
+              x = r.left + r.width / 2 - 70;
+              y = r.top - 104;
+            }
+            scene.style.left = `${Math.max(4, Math.min(innerWidth - 144, x))}px`;
+            scene.style.top = `${Math.max(4, y)}px`;
+          }
+
+          function clearCatchState() {
+            clearTimeout(releaseTimer);
+            clearTimeout(resetTimer);
+            scene.classList.remove("caught", "freed");
+          }
+
+          document.addEventListener("pointerover", (e) => {
+            const target = e.target.closest(CAT_SELECTOR);
+            if (!target || target === hovered) return;
+            clearTimeout(hideTimer);
+            hovered = target;
+            clearCatchState();
+            placeCat(target);
+            scene.classList.add("on");
+          });
+
+          document.addEventListener("pointerout", (e) => {
+            const target = e.target.closest(CAT_SELECTOR);
+            if (!target || target !== hovered) return;
+            if (e.relatedTarget && target.contains(e.relatedTarget)) return;
+            hideTimer = setTimeout(() => {
+              hovered = null;
+              scene.classList.remove("on");
+              clearCatchState();
+            }, 120);
+          });
+
+          // Click: the cat pounces and catches the butterfly, then lets it go.
+          document.addEventListener("click", (e) => {
+            const target = e.target.closest(CAT_SELECTOR);
+            if (!target) return;
+            clearTimeout(hideTimer);
+            if (target !== hovered) {
+              hovered = target;
+              placeCat(target);
+              scene.classList.add("on");
+            }
+            clearCatchState();
+            void scene.offsetWidth; // restart the animation
+            scene.classList.add("caught");
+            releaseTimer = setTimeout(() => {
+              scene.classList.remove("caught");
+              scene.classList.add("freed");
+            }, 1500);
+            resetTimer = setTimeout(
+              () => scene.classList.remove("freed"),
+              2700,
+            );
+          });
+
+          window.addEventListener(
+            "scroll",
+            () => hovered && placeCat(hovered),
+            {
+              passive: true,
+            },
+          );
+        }
+      })();
+    </script>
+  </body>
+</html>
